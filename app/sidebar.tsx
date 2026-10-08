@@ -41,13 +41,13 @@ export default function Sidebar() {
     }, []);
 
     return (
-      <div className="w-48 flex-shrink-0 border-r border-gray-300 dark:border-gray-700">
+      <div className="w-48 flex-shrink-0 border-r border-border">
         <div className="sticky top-1/2 -translate-y-1/2 pr-12">
-          <div className="mb-6 pb-6 border-b border-gray-300 dark:border-gray-700">
+          <div className="mb-6 pb-6 border-b border-border">
             <div className="text-lg font-semibold">Michael&apos;s Website</div>
           </div>
 
-          <nav className="flex flex-col space-y-4 mb-6 pb-6 border-b border-gray-300 dark:border-gray-700">
+          <nav className="flex flex-col space-y-4 mb-6 pb-6 border-b border-border">
             <a
               href="#home"
               onClick={(e) => {
@@ -55,7 +55,7 @@ export default function Sidebar() {
                 document.querySelector('#home')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
               className={`cursor-pointer hover:underline transition-colors ${
-                activeSection === 'home' ? 'text-violet-400 font-semibold' : ''
+                activeSection === 'home' ? 'text-accent-strong font-semibold' : ''
               }`}
             >
               Home
@@ -68,7 +68,7 @@ export default function Sidebar() {
                 document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
               className={`cursor-pointer hover:underline transition-colors ${
-                activeSection === 'projects' ? 'text-violet-400 font-semibold' : ''
+                activeSection === 'projects' ? 'text-accent-strong font-semibold' : ''
               }`}
             >
               Projects
@@ -80,7 +80,7 @@ export default function Sidebar() {
                 document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
               className={`cursor-pointer hover:underline transition-colors ${
-                activeSection === 'work' ? 'text-violet-400 font-semibold' : ''
+                activeSection === 'work' ? 'text-accent-strong font-semibold' : ''
               }`}
             >
               Work and Resume
@@ -88,11 +88,11 @@ export default function Sidebar() {
           </nav>
 
           <div className="flex gap-4">
-            <a href="https://linkedin.com/in/" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
-              <img src="/images/linkedin-transparent.png" alt="LinkedIn" className="w-6 h-6 object-contain" />
+            <a href="https://www.linkedin.com/in/michael-zheng-61ab89207/" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
+              <img src="/images/linkedin-transparent.png" alt="LinkedIn" className="w-6 h-6 object-contain brightness-0" />
             </a>
             <a href="https://mcalmic.itch.io/" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
-              <img src="/images/itchiowhite.svg" alt="Itch.io" className="w-6 h-6 object-contain" />
+              <img src="/images/itchiowhite.svg" alt="Itch.io" className="w-6 h-6 object-contain brightness-0" />
             </a>
             <a href="https://github.com/mcalmic" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
               <img src="/images/github.png" alt="GitHub" className="w-6 h-6 object-contain" />

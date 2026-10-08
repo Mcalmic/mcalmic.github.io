@@ -14,7 +14,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project) notFound();
 
   return (
-    <div className="bg-neutral-950 min-h-screen text-white">
+    <div className="bg-background min-h-screen text-foreground">
       {/* Hero */}
       <div className="relative w-full aspect-video max-h-[50vh] overflow-hidden">
         <img
@@ -22,29 +22,29 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           alt={project.title}
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
       </div>
 
       <div className="max-w-screen-md mx-auto px-8 py-10 xl:max-w-screen-lg">
         <Link
           href="/#projects"
-          className="text-violet-400 hover:text-violet-300 text-sm transition-colors"
+          className="text-accent-strong hover:text-accent text-sm transition-colors"
         >
           ← Back to Projects
         </Link>
 
         <div className="mt-6">
           {project.highlight && (
-            <p className="text-yellow-400 text-sm font-semibold mb-2">{project.highlight}</p>
+            <p className="text-amber-600 text-sm font-semibold mb-2">{project.highlight}</p>
           )}
-          <h1 className="text-4xl sm:text-5xl font-bold text-violet-400">{project.title}</h1>
-          <p className="text-gray-400 text-lg mt-2">{project.description}</p>
+          <h1 className="text-4xl sm:text-5xl font-bold text-accent-strong">{project.title}</h1>
+          <p className="text-muted text-lg mt-2">{project.description}</p>
         </div>
 
-        <hr className="border-gray-700 my-8" />
+        <hr className="border-border my-8" />
 
         {project.extendedDescription && (
-          <div className="mb-8 text-gray-300 leading-relaxed whitespace-pre-line">
+          <div className="mb-8 text-foreground leading-relaxed whitespace-pre-line">
             {project.extendedDescription}
           </div>
         )}
@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             href={project.externalLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-violet-600 hover:bg-violet-500 text-white font-bold py-3 px-6 rounded-lg transition"
+            className="inline-block bg-accent hover:bg-accent-strong text-foreground hover:text-white font-bold py-3 px-6 rounded-lg transition"
           >
             Play →
           </a>

@@ -37,7 +37,7 @@ export default function Limitlessdle() {
     }
 
     return (
-        <div className="bg-neutral-950 min-h-screen text-white">
+        <div className="bg-background min-h-screen text-foreground">
             {/* Hero */}
             <div className="relative w-full aspect-video max-h-[50vh] overflow-hidden">
                 <img
@@ -45,23 +45,23 @@ export default function Limitlessdle() {
                     alt="Limitlessdle"
                     className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
             </div>
 
             <div className="max-w-screen-md mx-auto px-8 py-10 xl:max-w-screen-lg">
                 <Link
                     href="/#projects"
-                    className="text-violet-400 hover:text-violet-300 text-sm transition-colors"
+                    className="text-accent-strong hover:text-accent text-sm transition-colors"
                 >
                     ← Back to Projects
                 </Link>
 
                 <div className="mt-6">
-                    <h1 className="text-4xl sm:text-5xl font-bold text-violet-400">Limitlessdle</h1>
-                    <p className="text-gray-400 text-lg mt-2">Guessing game for Pokemon TCG Cards</p>
+                    <h1 className="text-4xl sm:text-5xl font-bold text-accent-strong">Limitlessdle</h1>
+                    <p className="text-muted text-lg mt-2">Guessing game for Pokemon TCG Cards</p>
                 </div>
 
-                <hr className="border-gray-700 my-8" />
+                <hr className="border-border my-8" />
 
                 {/* Game */}
                 {started && (
@@ -71,7 +71,7 @@ export default function Limitlessdle() {
                             list="card-list"
                             id="card-search"
                             name="card-search"
-                            className="w-full p-2 rounded border border-gray-600 bg-neutral-800 text-white"
+                            className="w-full p-2 rounded border border-border bg-surface text-foreground"
                             onChange={(e) => setInput(e.target.value)}
                             value={input}
                         />
@@ -106,7 +106,7 @@ export default function Limitlessdle() {
                     </>)}
                 </div>
 
-                {started && <p id="blankCardName" className="mt-6 text-white text-3xl font-bold">{'Card Name: ' + Blankify(card.name)}</p>}
+                {started && <p id="blankCardName" className="mt-6 text-foreground text-3xl font-bold">{'Card Name: ' + Blankify(card.name)}</p>}
 
                 {revealed && (<>
                     <div className="mt-6">
@@ -115,8 +115,8 @@ export default function Limitlessdle() {
                     </div>
                     <div className="mt-6">
                         <p className="text-lg font-semibold">Correct Answer:</p>
-                        <p id="cardName" className="text-xl font-bold text-yellow-400">{card.name}</p>
-                        <p id="correct" className={`mt-2 text-2xl font-bold ${guess === card.name ? "text-green-400" : "text-red-400"}`}>
+                        <p id="cardName" className="text-xl font-bold text-amber-600">{card.name}</p>
+                        <p id="correct" className={`mt-2 text-2xl font-bold ${guess === card.name ? "text-green-600" : "text-red-600"}`}>
                             {guess === card.name ? "Correct!" : "Incorrect"}
                         </p>
                     </div>
@@ -125,7 +125,7 @@ export default function Limitlessdle() {
                 {started && (<>
                     <div className="mt-6">
                         <p className="font-semibold text-2xl">Results:</p>
-                        <p className="whitespace-pre-line bg-neutral-800 p-4 rounded text-white">
+                        <p className="whitespace-pre-line bg-surface p-4 rounded text-foreground">
                             {card.results}
                         </p>
                     </div>

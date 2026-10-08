@@ -41,7 +41,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <div className={sizeClass[project.size]}>
       <Link href={project.link}>
         <div
-          className={`group relative w-full ${aspectClass[project.size]} cursor-pointer border-2 border-gray-700 rounded-xl overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:border-violet-400`}
+          className={`group relative w-full ${aspectClass[project.size]} cursor-pointer border-2 border-border rounded-xl overflow-hidden transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-accent/40 hover:border-accent`}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
