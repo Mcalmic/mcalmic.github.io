@@ -317,7 +317,7 @@ public Func<bool> PlayerHandOverNumber(int num)
             'Level 2 builds on it, and Level 3 is built entirely around using walls.',
           ],
           images: [
-            { src: '/images/trichromatomy/level-3.png', alt: 'Level 3 of Trichromatomy: the red, green and blue axolotls stand in separate bays divided by tall pillars.', caption: 'Level 3 is built entirely around using walls to move one/two axolotls at a time.' },
+            { src: '/videos/lvl3capture.gif', alt: 'Playthrough of Level 3 of Trichromatomy: the right axolotl walks against a small wall in the middle while the other two axolotls move right past the spikes.', caption: 'Notice how the right axolotl walks against the small wall in the middle so the other two axolotls can move right without causing the right axolotl to hit a spike. This use of walls is what the previous levels have been building up to.' },
           ],
         },
         {
