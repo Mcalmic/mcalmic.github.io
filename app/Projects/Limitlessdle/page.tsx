@@ -2,6 +2,10 @@
 import { cardList } from './cardList'
 import { useState } from 'react';
 import Link from 'next/link';
+import { projects } from '../../lib/projects';
+import { FactBoxes, projectFacts } from '../../components/FactBoxes';
+
+const project = projects.find(p => p.title === 'Limitlessdle')!;
 
 function Blankify(original: string) {
     let blankName = "";
@@ -62,6 +66,10 @@ export default function Limitlessdle() {
                 </div>
 
                 <hr className="border-border my-8" />
+
+                <div className="mb-8">
+                    <FactBoxes facts={projectFacts(project)} />
+                </div>
 
                 {/* Game */}
                 {started && (

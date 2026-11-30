@@ -1,11 +1,28 @@
 // components/Sidebar.js
 'use client'
 import { useState, useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function Sidebar() {
     const [activeSection, setActiveSection] = useState('home');
+    const pathname = usePathname();
+    const router = useRouter();
+    const onHome = pathname === '/';
+
+    // On the home page, scroll to the section. On any other page (a project
+    // page, for example), go back to the home page at that section.
+    const goTo = (id: string) => (e: React.MouseEvent) => {
+      e.preventDefault();
+      if (onHome) {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        router.push(`/#${id}`);
+      }
+    };
 
     useEffect(() => {
+      if (!onHome) return;
       const observerOptions = {
         root: null,
         rootMargin: '-50% 0px -50% 0px',
@@ -38,53 +55,44 @@ export default function Sidebar() {
           }
         });
       };
-    }, []);
+    }, [onHome]);
 
     return (
-      <div className="w-48 flex-shrink-0 border-r border-border">
-        <div className="sticky top-1/2 -translate-y-1/2 pr-12">
-          <div className="mb-6 pb-6 border-b border-border">
-            <div className="text-lg font-semibold">Michael&apos;s Website</div>
+      <div className="w-full md:w-48 flex-shrink-0 border-b md:border-b-0 md:border-r border-border">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 md:block md:py-0 md:sticky md:top-1/2 md:-translate-y-1/2 md:pr-12">
+          <div className="md:mb-6 md:pb-6 md:border-b border-border">
+            <Link href="/#home" onClick={goTo('home')} className="text-lg font-semibold hover:text-accent-strong">Michael&apos;s Website</Link>
           </div>
 
-          <nav className="flex flex-col space-y-4 mb-6 pb-6 border-b border-border">
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('#home')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
+          <nav className="flex flex-row gap-4 md:flex-col md:gap-0 md:space-y-4 md:mb-6 md:pb-6 md:border-b border-border">
+            <Link
+              href="/#home"
+              onClick={goTo('home')}
               className={`cursor-pointer hover:underline transition-colors ${
-                activeSection === 'home' ? 'text-accent-strong font-semibold' : ''
+                onHome && activeSection === 'home' ? 'text-accent-strong font-semibold' : ''
               }`}
             >
               Home
-            </a>
+            </Link>
 
-            <a
-              href="#projects"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
+            <Link
+              href="/#projects"
+              onClick={goTo('projects')}
               className={`cursor-pointer hover:underline transition-colors ${
-                activeSection === 'projects' ? 'text-accent-strong font-semibold' : ''
+                onHome && activeSection === 'projects' ? 'text-accent-strong font-semibold' : ''
               }`}
             >
               Projects
-            </a>
-            <a
-              href="#work"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
+            </Link>
+            <Link
+              href="/#work"
+              onClick={goTo('work')}
               className={`cursor-pointer hover:underline transition-colors ${
-                activeSection === 'work' ? 'text-accent-strong font-semibold' : ''
+                onHome && activeSection === 'work' ? 'text-accent-strong font-semibold' : ''
               }`}
             >
               Work and Resume
-            </a>
+            </Link>
           </nav>
 
           <div className="flex gap-4">

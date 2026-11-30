@@ -19,9 +19,9 @@ export default function RootLayout({
         className={`${fira.className} antialiased`}
       >
         <div className="flex justify-center min-h-screen">
-          <div className="flex max-w-7xl w-full gap-12 px-8">
+          <div className="flex flex-col md:flex-row max-w-7xl w-full md:gap-12 px-4 md:px-8">
             <Sidebar/>
-            <div className="flex-1 max-w-4xl">
+            <div className="flex-1 min-w-0">
               {children}
             </div>
           </div>

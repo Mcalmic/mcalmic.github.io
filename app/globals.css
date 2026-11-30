@@ -23,7 +23,8 @@ body {
 
 /* Scroll container for single-page layout */
 .scroll-container {
-  scroll-snap-type: y mandatory;
+  /* No snapping: the projects section is taller than the screen, and snapping fought smooth scrolling to it */
+  scroll-snap-type: none;
   scroll-behavior: smooth;
   overflow-y: scroll;
   overflow-x: hidden;
@@ -67,4 +68,22 @@ html {
 
 ::selection {
   background: rgb(var(--accent) / 0.45);
+}
+
+/* A section that grows to fit its content instead of filling exactly one screen */
+.scroll-section.grow-section {
+  height: auto;
+  min-height: 100vh;
+  scroll-snap-stop: normal;
+}
+
+/* Phones: the page scrolls normally instead of inside a full-screen container */
+@media (max-width: 767px) {
+  .scroll-container {
+    height: auto;
+    overflow: visible;
+  }
+  .scroll-section {
+    height: auto;
+  }
 }
