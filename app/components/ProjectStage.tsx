@@ -23,11 +23,6 @@ function buildGroups(list: Project[]): Group[] {
     .filter(g => g.items.length > 0);
 }
 
-// Test mode (?many): repeats every project so the bento can be judged with ~3x as many
-function withPlaceholders(list: Project[]) {
-  return [1, 2, 3].flatMap(n => list.map(p => (n === 1 ? p : { ...p, title: `${p.title} ${n}` })));
-}
-
 // Does this project use the skill or tool?
 const uses = (p: Project, term: string) => (p.skills as string[]).includes(term) || (p.tools ?? []).includes(term);
 
@@ -354,7 +349,6 @@ function SkillsAndTools({ list, active, pinned, onHover, onToggle }: {
 const HOVER_DELAY_MS = 120;
 
 export function ProjectStage() {
-  const [many, setMany] = useState(false);
   const [selected, setSelected] = useState(0);
   const [previous, setPrevious] = useState<Project | null>(null);
   const [hoverTerm, setHoverTerm] = useState<string | null>(null);
@@ -366,12 +360,11 @@ export function ProjectStage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const groups = useMemo(() => buildGroups(many ? withPlaceholders(allProjects) : allProjects), [many]);
+  const groups = useMemo(() => buildGroups(allProjects), []);
   const ordered = useMemo(() => groups.flatMap(g => g.items), [groups]);
   const project = ordered[Math.min(selected, ordered.length - 1)];
 
   useEffect(() => {
-    setMany(new URLSearchParams(window.location.search).has('many'));
     return () => {
       if (fadeTimer.current) clearTimeout(fadeTimer.current);
       if (hoverTimer.current) clearTimeout(hoverTimer.current);
@@ -440,14 +433,7 @@ export function ProjectStage() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <h1 className="text-3xl font-bold text-accent-strong sm:text-4xl">Projects</h1>
-        {/* Prototype only: preview the bento with more projects */}
-        <label className="flex cursor-pointer items-center gap-1.5 text-sm text-muted">
-          <input type="checkbox" checked={many} onChange={e => { setMany(e.target.checked); setSelected(0); }} className="accent-[rgb(var(--accent-strong))]" />
-          3× projects
-        </label>
-      </div>
+      <h1 className="text-3xl font-bold text-accent-strong sm:text-4xl">Projects</h1>
 
       <div className="mt-4 grid gap-4 md:h-[min(66vh,600px)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div ref={heroRef} className="scroll-mt-4 aspect-[4/5] sm:aspect-video md:aspect-auto">
