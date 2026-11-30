@@ -26,6 +26,13 @@ export function WorkSection() {
                         Connect with me!
                     </a>
                 </div>
+
+                <p className="text-lg">
+                    Email me at{' '}
+                    <a href="mailto:themcalmic@gmail.com" className="font-bold text-accent-strong underline hover:text-foreground">
+                        themcalmic@gmail.com
+                    </a>
+                </p>
             </div>
         </section>
     );

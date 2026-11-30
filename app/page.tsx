@@ -1,6 +1,5 @@
 'use client'
 
-import Head from 'next/head';
 import { useEffect } from 'react';
 import { HomeSection } from './components/HomeSection';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -37,12 +36,6 @@ export default function Home() {
 
   return (
     <div className="scroll-container">
-      <Head>
-        <title>Michael&apos;s Website</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-
       <HomeSection />
       <ProjectsSection />
       <WorkSection />

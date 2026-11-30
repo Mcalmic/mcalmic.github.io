@@ -21,6 +21,8 @@ export interface Project {
   // Engines, languages and frameworks used, shown in the Tools list on the homepage
   tools?: string[];
   caseStudy?: CaseStudy;
+  // Position among the writeup cards at the top of Projects (1 = first). Leave out for no card.
+  featured?: number;
 }
 
 export const skills = [
@@ -34,6 +36,24 @@ export const skills = [
   'Game jams',
 ] as const;
 export type Skill = (typeof skills)[number];
+
+// Skills and tools from the resume that no project on the site is tagged with yet.
+// They're listed in the Skills & Tools section but don't highlight anything.
+export const resumeOnlySkills = [
+  'C++',
+  'Python',
+  'HTML/CSS',
+  'Node.js',
+  'Gameplay prototyping',
+  'Agile/Scrum',
+  'Kanban boards',
+  'Code reviews',
+  'Cross-functional teams',
+  'Bitbucket',
+];
+
+// Does this project use the skill or tool?
+export const uses = (p: Project, term: string) => (p.skills as string[]).includes(term) || (p.tools ?? []).includes(term);
 
 export interface CaseStudySection {
   heading: string;
@@ -67,22 +87,22 @@ export interface CaseStudy {
 
 export const projects: Project[] = [
   {
-    slug: 'spotcheck', tools: ['Next.js', 'React', 'Firebase'],
-    showcase: 'featured', role: 'Full-stack developer', stack: 'Next.js · Firebase', result: '10,000+ users', skills: ['Web development', 'Game design'],
+    slug: 'spotcheck', tools: ['Next.js', 'React', 'Firebase', 'Vitest', 'GitHub Actions', 'CI/CD', 'REST APIs', 'Git'],
+    showcase: 'featured', featured: 3, role: 'Co-creator: Statcheck design, content tools & live ops', stack: 'Next.js · Firebase', result: '10,000+ users', skills: ['Game design', 'Web development'],
     title: 'spotcheck.lol',
-    description: 'Daily TFT Puzzles',
+    description: 'Daily puzzle games for TFT players',
     imageUrl: '/images/spotcheck.png',
     // videoUrl: '/videos/spotcheck.mp4',
     link: '/Projects/spotcheck',
-    extendedDescription: 'Daily TFT Puzzles for players to improve their play. Reached 10000+ users and featured on prominent TFT streams.',
+    extendedDescription: 'Daily puzzle games that help Teamfight Tactics players improve. I designed the Statcheck mode and built and run the live site, including an admin dashboard that non-technical staff used to publish 30+ puzzles. Reached 10,000+ users and was featured on prominent TFT streams.',
     externalLink: 'https://spotcheck.lol/',
     size: 'full',
     hoverStyle: 'half',
     category: 'web',
-    tags: ['Next.js', 'React', 'Puzzle Design'],
+    tags: ['Daily Puzzles', 'Content Tools', 'Live Ops', 'Next.js'],
     caseStudy: {
       facts: [
-        { label: 'Role', value: 'Full-stack developer' },
+        { label: 'Role', value: 'Co-creator: Statcheck design, development & live ops' },
         { label: 'Team', value: '2 (me + a TFT creator)' },
         { label: 'Timeline', value: 'June 2025 – present' },
         { label: 'Stack', value: 'Next.js, React, Firebase, Vercel' },
@@ -94,8 +114,8 @@ export const projects: Project[] = [
         {
           heading: 'The games',
           paragraphs: [
-            'Spotcheck, the original mode, shows a snapshot from a TFT game and asks what you would do thorugh a multiple choice quesiton. After you answer, it shows the choice a pro player made, an explanation, and how the community voted.',
-            'Statcheck shows two filters (sets of things that happened in a game) and asks which filter has the better average placement. Players try for the longest streak of correct answers.',
+            'Spotcheck, the original mode, shows a snapshot from a TFT game and asks what you would do through a multiple-choice question. After you answer, it shows the choice a pro player made, an explanation, and how the community voted.',
+            'Statcheck, the mode I designed, shows two filters (sets of things that happened in a game) and asks which filter has the better average placement. Players try for the longest streak of correct answers.',
           ],
           bullets: [
             'Player stats (games played, accuracy, streak) are saved in the browser, so there is no sign-up.',
@@ -138,8 +158,8 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'lyinjack', tools: ['Unity', 'C#'],
-    showcase: 'featured', role: 'Game designer, programmer & producer', stack: 'Unity · C#', result: 'GCC Summer Jam Grand Prize', skills: ['Game design', 'Gameplay programming', 'Production', 'Game jams'],
+    slug: 'lyinjack', tools: ['Unity', 'C#', 'Git'],
+    showcase: 'featured', featured: 1, role: 'Game designer, programmer & producer', stack: 'Unity · C#', result: 'GCC Summer Jam Grand Prize', skills: ['Game design', 'Gameplay programming', 'Production', 'Game jams'],
     title: "Lyin' Jack",
     description: 'GCC Summer Jam Winner',
     imageUrl: '/images/lyinjack.png',
@@ -160,7 +180,7 @@ export const projects: Project[] = [
         { label: 'Result', value: 'Grand Prize, GCC Summer Jam' },
       ],
       summary:
-        'Lyin\' Jack is a blackjack game where you play against a contract-loving, slightly demonic dealer and have to work out whether they are telling the truth. We made it for the inaugural Gamecrafters\' Collective Summer Jam, which it won.',
+        'Lyin\' Jack is a blackjack game where you play against a demonic dealer and have to work out whether they are telling the truth. We made it for the Gamecrafters\' Collective Summer Jam, which it won.',
       sections: [
         {
           heading: 'Design',
@@ -171,15 +191,18 @@ export const projects: Project[] = [
         {
           heading: "Design case study: \"All evens below 9 are negative\"",
           paragraphs: [
-            "I designed all of the game's rules, and I'll look at how I tuned one of them here. The goal of the rule was to make a large share of the deck count as negative, so it would cause exciting moments where a player would draw much more cards than they usually would.",
+            "I designed all of the game's rules, and I'll look at how I tuned one of them here. The goal of the rule was to make a large share of the deck count as negative, so it would cause exciting moments where a player would draw many more cards than they usually would.",
+            "While designing the rule, I wrote a script to compare versions alongside playtesting. It draws cards from a shuffled deck until the hand goes over 21 and averages how many cards were drawn. I ran it on a full deck, and on a mid-round deck with one of each odd and face card already dealt, to see how each version behaves once a round is underway.",
+            "In normal blackjack a hand busts after about 4 cards. The shipped version nearly doubles that to 7, which gives the long, interesting chains of cards I wanted, and it only rises to about 8 later in a round. Including 10 pushes the average to 11 cards and to 16 once some cards are gone, which was unacceptably long and could result in drawing the whole deck if enough of the deck was gone.",
           ],
           table: {
-            columns: ['Version', 'What happened in testing', 'Verdict'],
+            columns: ['Version', 'Avg. cards to bust: full deck', 'Avg. cards to bust: mid-round', 'What happened in testing', 'Verdict'],
             rows: [
-              ['All black (or all red) cards are negative', 'There are as many black cards as red ones, so it was trivially easy to deal the entire deck without going over 21.', 'Cut'],
-              ['All even cards are negative', 'If you drew  too many odd and face cards early, it was too easy to draw your entire deck.', 'Cut'],
-              ['All evens below 7 are negative', 'Tested side by side with "below 9", but it caused shorter chains and was a lot less exciting.', 'Cut'],
-              ['All evens below 9 are negative', 'Longer chains and much more exciting (including 8 actually made a big difference), and it essentially never drew the entire deck.', 'Shipped'],
+              ['Normal blackjack (for comparison)', '3.92', '3.93', '—', 'Baseline'],
+              ['All black (or all red) cards are negative', '—', '—', 'There are as many black cards as red ones, so it was trivially easy to deal the entire deck without going over 21.', 'Cut'],
+              ['All even cards are negative (2–10)', '11.10', '16.02', 'Chains ran far too long. Later in a round, once about half the deck was gone, players could draw the entire rest of the deck.', 'Cut'],
+              ['All evens below 7 are negative (2, 4, 6)', '5.35', '5.84', 'Tested side by side with "below 9", but it caused shorter chains and was a lot less exciting.', 'Cut'],
+              ['All evens below 9 are negative (2, 4, 6, 8)', '7.00', '8.18', 'Longer chains and much more exciting (including 8 made a big difference), and it essentially never drew the entire deck.', 'Shipped'],
             ],
           },
           code: {
@@ -214,13 +237,13 @@ export const projects: Project[] = [
         {
           heading: 'Engineering',
           paragraphs: [
-            "I wrote most of the game's code as the other programmers became unavailable after working on the base blackjack system. The main systems I built:",
+            "Once the team had the base blackjack system in place, our programming capacity dropped mid-jam, so I took over most of the implementation. The main systems I built:",
           ],
           bullets: [
             "Rules: every round adds a random rule that modifies the core rules of blackjack, such as a suit being worth nothing, a higher bust threshold (22–27), paying extra for every hit, or even cards counting as negative.",
             "Dealer Lies: from round 3, a second rule decides when the dealer lies (for example \"if the dealer's face-up card is odd, they tell the truth\"). It is checked at the moment the player hits \"Ask the dealer\". The dealer then makes a statement about their face-down card or the top of the deck that is guaranteed to be true or false.",
             "Core Game: most of the blackjack state machine, betting with bets locked during a round, drag-and-drop chips with multiple chip stacks, and sequential dealing animations with DOTween.",
-            "Polish: the tutorial, credits, pause menu, win and loss states, and implementation ofsound effects.",
+            "Polish: the tutorial, credits, pause menu, win and loss states, and implementation of sound effects.",
           ],
           code: {
             caption: 'Two of the dealer-lie conditions (Assets/Scripts/RulesManager.cs, branch feature/game_ui_and_polish, trimmed)',
@@ -259,7 +282,7 @@ public Func<bool> PlayerHandOverNumber(int num)
   },
   {
     slug: 'trichromatomy', tools: ['Unity', 'C#', 'FL Studio'],
-    showcase: 'games', role: 'Level designer, programmer, composer & sound', stack: 'Unity · C# · FL Studio', result: 'ACM Studio Jam 2026', skills: ['Level design', 'Game design', 'Gameplay programming', 'Audio', 'Game jams'],
+    showcase: 'games', featured: 2, role: 'Level designer, programmer, composer & sound', stack: 'Unity · C# · FL Studio', result: 'ACM Studio Jam 2026', skills: ['Level design', 'Game design', 'Gameplay programming', 'Audio', 'Game jams'],
     title: 'Trichromatomy',
     description: 'Puzzle platformer about chromatic aberration',
     imageUrl: '/images/trichromatomy.png',
@@ -279,12 +302,12 @@ public Func<bool> PlayerHandOverNumber(int num)
         { label: 'Tools', value: 'Unity, C#, FL Studio' },
       ],
       summary:
-        'Trichromatomy is a puzzle platformer we made for Studio Jam 2026, whose theme was "Aberration". We built it around chromatic aberration: our axolotl comes out of a prism split into three colours, and the player has to bring all three back to the prism. Every input moves all three axolotls at once, so each move has to be planned. Controls: A and D to move, Space to jump.',
+        'Trichromatomy is a puzzle platformer we made for Studio Jam 2026, whose theme was "Aberration", so we themed it around chromatic aberration. Our axolotl comes out of a prism split into three colours, and the player has to bring all three back to the prism. Every input moves all three axolotls at once, so each move has to be planned. We wanted the controls to be minimalist and the game to be easy to understand even without reading anything.',
       sections: [
         {
           heading: 'The core mechanic',
           paragraphs: [
-            "Because one set of controls moves all three axolotls at once, every level is about how to get each of them where it needs to go. The tool we used most is walls. If two axolotls are pressed against a wall and the third has room to move, walking that way moves only the third one. This  is the key to most of the puzzles, and it made interesting levels easy to come up with.",
+            "Because one set of controls moves all three axolotls at once, every level is about how to get each of them where it needs to go. The tool we used most is walls. If two axolotls are pressed against a wall and the third has room to move, walking that way moves only the third one. This is the key to most of the puzzles, and it made interesting levels easy to come up with.",
           ],
         },
         {
@@ -298,10 +321,10 @@ public Func<bool> PlayerHandOverNumber(int num)
           ],
         },
         {
-          heading: 'Playtesting change: stacking',
+          heading: 'Changing the levels based on playtesting',
           paragraphs: [
             "One mechanic I really loved is that an axolotl can jump off another axolotl's head in mid-air, if you can get them stacked. But it was unintuitive, and almost no playtesters figured it out.",
-            "Another designer on the team made Level 4, which asks the player to find a way to stack the axolotls. I loved the level, but playtesters found it extremely unintuitive. Spelling out the solution in the level's description would have made it boring, so I instead changed Level 2 instead so that the axolotls now start the level stacked. That shows players that stacking is possible, and the fastest way through Level 2 uses a jump off another axolotl in mid-air.",
+            "Another designer on the team made Level 4, which asks the player to find a way to stack the axolotls. I loved the level, but playtesters found it extremely unintuitive. Spelling out the solution in the level's description would have made it boring, so I changed Level 2 instead so that the axolotls now start the level stacked. That shows players that stacking is possible, and the fastest way through Level 2 uses a jump off another axolotl in mid-air.",
           ],
           table: {
             columns: ['Approach', 'Result', 'Verdict'],
@@ -417,7 +440,7 @@ public Func<bool> PlayerHandOverNumber(int num)
   },
       {
     slug: "monkeybusiness",
-    showcase: 'systems', role: 'Game design, writing, 3D modeling', stack: 'Tabletop', result: 'Board game jam 2025', skills: ['Game design', '3D modeling', 'Game jams'],
+    showcase: 'systems', featured: 4, role: 'Game design, writing, 3D modeling', stack: 'Tabletop', result: 'Board game jam 2025', skills: ['Game design', '3D modeling', 'Game jams'],
     title: "Monkey Business",
     description: 'Market Manipulation Board Game',
     imageUrl: '/images/monkeybusiness.png',
@@ -439,7 +462,7 @@ public Func<bool> PlayerHandOverNumber(int num)
         "Monkey Business is a board game about manipulating a stock market. Players trade three stocks (rocks, shells and sticks) for bananas, and whoever has the most bananas after 10 rounds wins.",
       sections: [
         {
-          heading: 'How it plays',
+          heading: 'Core Gameplay',
           paragraphs: [
             "Each stock has a price from 1 to 10. Every round an event card changes the conditions, then every player secretly plays a market manipulation card (such as +2, −3 or \"Stick to 5\") and secretly chooses how many shares to buy or sell. The cards are shuffled and revealed in random order, prices move, and the orders go through. Because every action is hidden, players can promise to pump a stock and then quietly sell it.",
           ],
@@ -452,16 +475,15 @@ public Func<bool> PlayerHandOverNumber(int num)
             'Organized the iterative playtests, and through them set the final numbers for every event card, every market manipulation card and the starting bananas.',
             'Helped design several of the event cards.',
             'Made all the 3D-printable pieces: banana crates, silver and yellow bananas, the rock, shell and stick tokens, and the round marker.',
-            'Wrote half of the rulebook.',
+            'Helped write the rulebook.',
           ],
-          note: 'My teammates made all the art and the board, came up with the monkey theme and the turn order, wrote the other half of the rulebook, and designed much of the event and market manipulation cards.',
         },
         {
-          heading: 'Playtesting change: taming the chaos',
+          heading: 'Playtesting changes',
           paragraphs: [
             'At first every stock shared the same special market manipulation cards, so shells could be set to 5 and then multiplied, and so on. In playtests this made every market far too volatile, and the random order the cards were revealed in decided too much.',
-            "I still wanted to keep that randomness exciting. Setting a stock to 3 while convincing everyone else to pump it is a great moment, once or twice a game. It just shouldn't happen every round.",
-            'So we cut the number of special cards a lot and gave each stock its own set: rocks can ignore manipulation, shells can be doubled or halved, and sticks can be pinned to a fixed price. The chaos is still there, but players can now predict it and plan around it.',
+            "I still wanted to keep that randomness exciting. Setting a stock to 3 while convincing everyone else to pump it is a great moment, once or twice a game, but having it happen so often got tiring and made the players feel helpless.",
+            'So, we cut the number of special cards a lot and gave each stock its own themed special cards. Rocks can ignore manipulation, shells can be doubled or halved, and sticks can be pinned to a fixed price. The chaos is still there, but players can now predict it and plan around it.',
           ],
         },
       ],

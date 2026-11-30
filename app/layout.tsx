@@ -3,9 +3,30 @@ import "./globals.css";
 import Sidebar from "./sidebar"
 import { fira } from '@/app/fonts'
 
+const title = "Michael Zheng | Software Engineer & Game Developer";
+const description = "Portfolio of Michael Zheng, a software engineer who builds games and websites. Writeups on Lyin' Jack (GCC Summer Jam Grand Prize), Trichromatomy, spotcheck.lol and Monkey Business.";
+
 export const metadata: Metadata = {
-  title: "Michael Zheng's Website",
-  description: "A Personal Website",
+  metadataBase: new URL("https://mcalmic.github.io"),
+  // Project pages set their own title, which becomes "<title> | Michael Zheng"
+  title: { default: title, template: "%s | Michael Zheng" },
+  description,
+  authors: [{ name: "Michael Zheng" }],
+  openGraph: {
+    type: "website",
+    siteName: "Michael Zheng",
+    url: "/",
+    title,
+    description,
+    images: ["/images/lyinjack.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@themcalmic",
+    title,
+    description,
+    images: ["/images/lyinjack.png"],
+  },
 };
 
 export default function RootLayout({

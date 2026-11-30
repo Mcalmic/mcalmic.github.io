@@ -61,7 +61,7 @@ export default function Sidebar() {
       <div className="w-full md:w-48 flex-shrink-0 border-b md:border-b-0 md:border-r border-border">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 md:block md:py-0 md:sticky md:top-1/2 md:-translate-y-1/2 md:pr-12">
           <div className="md:mb-6 md:pb-6 md:border-b border-border">
-            <Link href="/#home" onClick={goTo('home')} className="text-lg font-semibold hover:text-accent-strong">Michael&apos;s Website</Link>
+            <Link href="/#home" onClick={goTo('home')} className="text-lg font-semibold hover:text-accent-strong">Michael Zheng</Link>
           </div>
 
           <nav className="flex flex-row gap-4 md:flex-col md:gap-0 md:space-y-4 md:mb-6 md:pb-6 md:border-b border-border">
@@ -112,4 +112,4 @@ export default function Sidebar() {
         </div>
       </div>
     );
-  };
+  };

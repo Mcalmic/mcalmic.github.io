@@ -2,29 +2,26 @@
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import Link from 'next/link';
-import { projects as allProjects, skills, Project } from '../lib/projects';
+import { projects as allProjects, uses, Project } from '../lib/projects';
 
-// Groups, in order: this is a game design portfolio, so games lead.
+// Groups, in order: games lead. Every project is here, including the ones with
+// writeup cards above, so the Skills & Tools list can highlight all of them.
 // Each group has its own tint, used for its piece in the bento.
 const groupDefs = [
-  { id: 'games', label: 'Video games', tint: '244 154 193', edge: '184 46 110', match: (p: Project) => p.category === 'game' && p.showcase !== 'systems' },
+  { id: 'games', label: 'Games', tint: '244 154 193', edge: '184 46 110', match: (p: Project) => p.category === 'game' && p.showcase !== 'systems' },
   { id: 'tabletop', label: 'Tabletop', tint: '240 149 74', edge: '178 88 12', match: (p: Project) => p.showcase === 'systems' },
-  { id: 'software', label: 'Web apps', tint: '63 182 198', edge: '22 120 136', match: (p: Project) => p.category === 'web' },
+  { id: 'software', label: 'Other work', tint: '63 182 198', edge: '22 120 136', match: (p: Project) => p.category === 'web' },
 ] as const;
 type GroupId = (typeof groupDefs)[number]['id'];
 
 interface Group { id: GroupId; label: string; tint: string; edge: string; items: Project[] }
 
-// Within each group, featured projects first
-const rank = (p: Project) => (p.showcase === 'featured' ? 0 : 1);
 function buildGroups(list: Project[]): Group[] {
   return groupDefs
-    .map(g => ({ id: g.id, label: g.label, tint: g.tint, edge: g.edge, items: list.filter(g.match).sort((a, b) => rank(a) - rank(b)) }))
+    .map(g => ({ id: g.id, label: g.label, tint: g.tint, edge: g.edge, items: list.filter(g.match).sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99)) }))
     .filter(g => g.items.length > 0);
 }
 
-// Does this project use the skill or tool?
-const uses = (p: Project, term: string) => (p.skills as string[]).includes(term) || (p.tools ?? []).includes(term);
 
 function externalLabel(url: string) {
   return url.includes('itch.io') ? 'Play on itch.io' : 'Visit site';
@@ -49,7 +46,7 @@ function Links({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap gap-2">
       <Link href={project.link} className="rounded-lg bg-accent px-3.5 py-2 text-sm font-bold text-foreground transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-        Read about it
+        {project.caseStudy ? 'Read the writeup →' : 'Project details'}
       </Link>
       {project.externalLink && (
         <a
@@ -65,6 +62,16 @@ function Links({ project }: { project: Project }) {
   );
 }
 
+// Marks a project that has a full write-up behind it
+function CaseStudyBadge({ className = '', compact = false }: { className?: string; compact?: boolean }) {
+  return (
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-accent font-bold uppercase tracking-wide text-foreground shadow ${compact ? 'p-1' : 'px-2 py-0.5 text-[11px]'} ${className}`}>
+      <svg aria-hidden viewBox="0 0 16 16" className="h-3 w-3 fill-current"><path d="M3 1.5h7l3 3v10H3z" opacity=".35" /><path d="M5 7h6v1H5zm0 2.5h6v1H5zm0 2.5h4v1H5z" /></svg>
+      <span className={compact ? 'sr-only' : ''}>Writeup</span>
+    </span>
+  );
+}
+
 function Hero({ project, previous }: { project: Project; previous: Project | null }) {
   return (
     <div className="relative h-full min-h-[300px] overflow-hidden rounded-2xl bg-foreground">
@@ -74,6 +81,7 @@ function Hero({ project, previous }: { project: Project; previous: Project | nul
       <div className="absolute inset-0 bg-gradient-to-r from-foreground/70 via-transparent to-transparent" />
 
       <div key={`info-${project.title}`} className="absolute inset-x-0 bottom-0 animate-fadein p-6 text-white lg:p-8">
+        {project.caseStudy && <CaseStudyBadge className="mb-2" />}
         <h2 className="text-3xl font-bold lg:text-4xl">{project.title}</h2>
         {project.result && <p className="mt-1 text-lg font-bold text-accent">{project.result}</p>}
         <p className="mt-1 text-sm text-white/80">
@@ -111,10 +119,11 @@ function Tile({ project, on, highlight, props }: { project: Project; on: boolean
     <Link
       {...props}
       data-item
-      title={project.title}
+      title={project.caseStudy ? `${project.title} (writeup)` : project.title}
       className={`group relative block h-full overflow-hidden rounded-lg bg-foreground transition duration-200 ${focusRing} ${dim ? 'opacity-25 saturate-0' : ''} ${match ? 'shadow-[0_0_0_3px_rgb(var(--accent-strong))]' : ''}`}
     >
       <img src={project.imageUrl} alt="" className={`absolute inset-0 h-full w-full object-cover transition duration-200 ${on ? '' : 'brightness-90 saturate-[.85] group-hover:brightness-100 group-hover:saturate-100'}`} />
+      {project.caseStudy && <CaseStudyBadge compact className="absolute left-1 top-1" />}
       <span className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-foreground/90 to-transparent px-1.5 pb-1 pt-4 text-[11px] font-bold text-white">
         {project.title}
       </span>
@@ -284,77 +293,16 @@ function GroupKey({ groups, onHover }: { groups: Group[]; onHover: (id: GroupId 
   );
 }
 
-/* ------------------------- Skills and tools ------------------------- */
-
-// Every skill and tool with how many projects use it. Pointing at one lights up
-// those projects in the bento; clicking keeps it lit.
-function SkillsAndTools({ list, active, pinned, onHover, onToggle }: {
-  list: Project[];
-  active: string | null;
-  pinned: string | null;
-  onHover: (term: string | null) => void;
-  onToggle: (term: string) => void;
-}) {
-  const count = (term: string) => list.filter(p => uses(p, term)).length;
-  const byUse = (terms: string[]) => terms.filter(t => count(t) > 0).sort((a, b) => count(b) - count(a));
-  const rows = [
-    { label: 'Skills', terms: byUse([...skills]) },
-    { label: 'Tools', terms: byUse([...new Set(list.flatMap(p => p.tools ?? []))]) },
-  ];
-
-  return (
-    <section aria-label="Skills and tools" className="rounded-2xl border-2 border-border bg-surface px-4 py-3">
-      <dl className="grid gap-x-5 gap-y-2.5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start" onMouseLeave={() => onHover(null)}>
-        {rows.map(row => (
-          <div key={row.label} className="contents">
-            <dt className="pt-1 text-base font-bold text-accent-strong">{row.label}</dt>
-            <dd className="flex flex-wrap gap-1.5">
-              {row.terms.map(term => {
-                const on = active === term;
-                const isPinned = pinned === term;
-                return (
-                  <button
-                    key={term}
-                    type="button"
-                    aria-pressed={isPinned}
-                    onMouseEnter={() => onHover(term)}
-                    onFocus={() => onHover(term)}
-                    onBlur={() => onHover(null)}
-                    onClick={() => onToggle(term)}
-                    className={`flex items-baseline gap-1.5 rounded-full border-2 px-3 py-1 text-sm font-semibold transition ${focusRing} ${
-                      isPinned
-                        ? 'border-accent-strong bg-accent-strong text-white'
-                        : on
-                          ? 'border-accent-strong bg-accent/40 text-foreground'
-                          : 'border-border bg-background text-foreground hover:border-accent-strong'
-                    }`}
-                  >
-                    {term}
-                    <span className={`text-xs font-normal ${isPinned ? 'text-white/75' : 'text-muted'}`}>{count(term)}</span>
-                  </button>
-                );
-              })}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
 /* ------------------------------ Section ----------------------------- */
 
 // How long the pointer rests on a tile before the hero switches to it,
 // so sweeping across the bento toward the hero doesn't change it on the way
 const HOVER_DELAY_MS = 120;
 
-export function ProjectStage() {
+export function ProjectStage({ highlight }: { highlight: string | null }) {
   const [selected, setSelected] = useState(0);
   const [previous, setPrevious] = useState<Project | null>(null);
-  const [hoverTerm, setHoverTerm] = useState<string | null>(null);
-  const [pinnedTerm, setPinnedTerm] = useState<string | null>(null);
   const [focusGroup, setFocusGroup] = useState<GroupId | null>(null);
-  const highlight = hoverTerm ?? pinnedTerm;
   const fadeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -433,7 +381,8 @@ export function ProjectStage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-accent-strong sm:text-4xl">Projects</h1>
+      <h2 className="text-3xl font-bold text-accent-strong sm:text-4xl">All projects</h2>
+      <p className="mt-1 text-muted">Games, tabletop and web projects, with the writeups first in each group.</p>
 
       <div className="mt-4 grid gap-4 md:h-[min(66vh,600px)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div ref={heroRef} className="scroll-mt-4 aspect-[4/5] sm:aspect-video md:aspect-auto">
@@ -451,16 +400,6 @@ export function ProjectStage() {
             <Bento groups={groups} ordered={ordered} selected={selected} highlight={highlight} focusGroup={focusGroup} itemProps={itemProps} />
           </div>
         </div>
-      </div>
-
-      <div className="mt-4">
-        <SkillsAndTools
-          list={ordered}
-          active={highlight}
-          pinned={pinnedTerm}
-          onHover={setHoverTerm}
-          onToggle={t => setPinnedTerm(pinnedTerm === t ? null : t)}
-        />
       </div>
     </div>
   );

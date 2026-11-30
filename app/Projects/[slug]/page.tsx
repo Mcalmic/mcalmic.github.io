@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { projects, Project, CaseStudy, DownloadGroup } from '../../lib/projects';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -9,6 +10,19 @@ export function generateStaticParams() {
   return projects
     .filter(p => p.slug)
     .map(p => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find(p => p.slug === slug);
+  if (!project) return {};
+  const description = project.caseStudy?.summary ?? project.extendedDescription ?? project.description;
+  return {
+    title: project.title,
+    description,
+    openGraph: { type: 'article', siteName: 'Michael Zheng', title: `${project.title} | Michael Zheng`, description, url: project.link, images: [project.imageUrl] },
+    twitter: { title: `${project.title} | Michael Zheng`, description, images: [project.imageUrl] },
+  };
 }
 
 function Hero({ project, useVideo }: { project: Project; useVideo: boolean }) {
