@@ -58,7 +58,7 @@ export default function Sidebar() {
     }, [onHome]);
 
     return (
-      <div className="w-full md:w-48 flex-shrink-0 border-b md:border-b-0 md:border-r border-border">
+      <div className="relative w-full md:w-48 flex-shrink-0 border-b md:border-b-0 md:border-r border-border bg-background md:before:absolute md:before:inset-y-0 md:before:right-full md:before:w-screen md:before:bg-background md:before:content-['']">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4 md:block md:py-0 md:sticky md:top-1/2 md:-translate-y-1/2 md:pr-12">
           <div className="md:mb-6 md:pb-6 md:border-b border-border">
             <Link href="/#home" onClick={goTo('home')} className="text-lg font-semibold hover:text-accent-strong">Michael Zheng</Link>

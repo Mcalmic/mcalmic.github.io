@@ -25,7 +25,7 @@ export default function Home() {
   }
 
   return (
-  <div className="bg-background min-h-screen flex flex-col items-center p-8">
+  <div className="min-h-screen flex flex-col items-center p-8">
   <div className="w-full max-w-screen-md mx-auto px-8 xl:max-w-screen-lg mt-10 flex items-center justify-center min-h-screen">
     <div className="text-center">
       <h1 className="text-3xl font-bold mb-8 text-foreground">Rxknephew Random Lyric Generator</h1>

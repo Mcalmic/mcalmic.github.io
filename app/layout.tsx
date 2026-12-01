@@ -3,7 +3,7 @@ import "./globals.css";
 import Sidebar from "./sidebar"
 import { fira } from '@/app/fonts'
 
-const title = "Michael Zheng | Software Engineer & Game Developer";
+const title = "Michael Zheng | Game Designer & Programmer";
 const description = "Portfolio of Michael Zheng, a software engineer who builds games and websites. Writeups on Lyin' Jack (GCC Summer Jam Grand Prize), Trichromatomy, spotcheck.lol and Monkey Business.";
 
 export const metadata: Metadata = {

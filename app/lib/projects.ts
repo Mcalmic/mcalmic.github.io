@@ -26,34 +26,16 @@ export interface Project {
 }
 
 export const skills = [
-  'Game design',
-  'Level design',
+  'Game & level design',
   'Gameplay programming',
   'Audio',
   'Web development',
-  'Production',
-  '3D modeling',
-  'Game jams',
+  'Game production',
 ] as const;
 export type Skill = (typeof skills)[number];
 
-// Skills and tools from the resume that no project on the site is tagged with yet.
-// They're listed in the Skills & Tools section but don't highlight anything.
-export const resumeOnlySkills = [
-  'C++',
-  'Python',
-  'HTML/CSS',
-  'Node.js',
-  'Gameplay prototyping',
-  'Agile/Scrum',
-  'Kanban boards',
-  'Code reviews',
-  'Cross-functional teams',
-  'Bitbucket',
-];
-
-// Does this project use the skill or tool?
-export const uses = (p: Project, term: string) => (p.skills as string[]).includes(term) || (p.tools ?? []).includes(term);
+// Does this project (or job) use the skill or tool?
+export const uses = (p: { skills: readonly string[]; tools?: string[] }, term: string) => (p.skills as string[]).includes(term) || (p.tools ?? []).includes(term);
 
 export interface CaseStudySection {
   heading: string;
@@ -87,8 +69,8 @@ export interface CaseStudy {
 
 export const projects: Project[] = [
   {
-    slug: 'spotcheck', tools: ['Next.js', 'React', 'Firebase', 'Vitest', 'GitHub Actions', 'CI/CD', 'REST APIs', 'Git'],
-    showcase: 'featured', featured: 3, role: 'Co-creator: Statcheck design, content tools & live ops', stack: 'Next.js · Firebase', result: '10,000+ users', skills: ['Game design', 'Web development'],
+    slug: 'spotcheck', tools: ['Next.js', 'React', 'JavaScript', 'Firebase', 'Vitest', 'GitHub Actions', 'CI/CD', 'REST APIs', 'Git', 'Python'],
+    showcase: 'featured', featured: 3, role: 'Co-creator: Statcheck design, content tools & live ops', stack: 'Next.js · Firebase', result: '10,000+ users', skills: ['Game & level design', 'Web development'],
     title: 'spotcheck.lol',
     description: 'Daily puzzle games for TFT players',
     imageUrl: '/images/spotcheck.png',
@@ -159,7 +141,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'lyinjack', tools: ['Unity', 'C#', 'Git'],
-    showcase: 'featured', featured: 1, role: 'Game designer, programmer & producer', stack: 'Unity · C#', result: 'GCC Summer Jam Grand Prize', skills: ['Game design', 'Gameplay programming', 'Production', 'Game jams'],
+    showcase: 'featured', featured: 1, role: 'Game designer, programmer & producer', stack: 'Unity · C#', result: 'GCC Summer Jam Grand Prize', skills: ['Game & level design', 'Gameplay programming', 'Game production'],
     title: "Lyin' Jack",
     description: 'GCC Summer Jam Winner',
     imageUrl: '/images/lyinjack.png',
@@ -281,8 +263,8 @@ public Func<bool> PlayerHandOverNumber(int num)
     },
   },
   {
-    slug: 'trichromatomy', tools: ['Unity', 'C#', 'FL Studio'],
-    showcase: 'games', featured: 2, role: 'Level designer, programmer, composer & sound', stack: 'Unity · C# · FL Studio', result: 'ACM Studio Jam 2026', skills: ['Level design', 'Game design', 'Gameplay programming', 'Audio', 'Game jams'],
+    slug: 'trichromatomy', tools: ['Unity', 'C#', 'Git'],
+    showcase: 'games', featured: 2, role: 'Level designer, programmer, producer & audio', stack: 'Unity · C#', result: 'ACM Studio Jam 2026', skills: ['Game & level design', 'Gameplay programming', 'Audio', 'Game production'],
     title: 'Trichromatomy',
     description: 'Puzzle platformer about chromatic aberration',
     imageUrl: '/images/trichromatomy.png',
@@ -295,11 +277,11 @@ public Func<bool> PlayerHandOverNumber(int num)
     tags: ['Unity', 'C#', 'Game Jam', 'Puzzle Platformer', 'Level Design'],
     caseStudy: {
       facts: [
-        { label: 'Role', value: 'Level design, programming, music & sound' },
+        { label: 'Role', value: 'Level design, programming, production & audio' },
         { label: 'Event', value: 'Studio Jam 2026 (ACM Studio)' },
         { label: 'Theme', value: 'Aberration' },
         { label: 'Genre', value: 'Puzzle platformer' },
-        { label: 'Tools', value: 'Unity, C#, FL Studio' },
+        { label: 'Tools', value: 'Unity, C#, Git' },
       ],
       summary:
         'Trichromatomy is a puzzle platformer we made for Studio Jam 2026, whose theme was "Aberration", so we themed it around chromatic aberration. Our axolotl comes out of a prism split into three colours, and the player has to bring all three back to the prism. Every input moves all three axolotls at once, so each move has to be planned. We wanted the controls to be minimalist and the game to be easy to understand even without reading anything.',
@@ -351,8 +333,8 @@ public Func<bool> PlayerHandOverNumber(int num)
     },
   },
   {
-    slug: 'frostyfisher', tools: ['Unity', 'C#'],
-    showcase: 'games', role: 'Lead programmer', stack: 'Unity · C#', result: 'Winter Jam 2026', skills: ['Gameplay programming', 'Game design', 'Game jams'],
+    slug: 'frostyfisher', tools: ['Unity', 'C#', 'Git'],
+    showcase: 'games', role: 'Lead programmer & producer', stack: 'Unity · C#', result: 'Winter Jam 2026', skills: ['Gameplay programming', 'Game & level design', 'Game production'],
     title: 'Frosty Fisher',
     description: 'Ice Fish as a Stoat!',
     imageUrl: '/images/frostyfisher.png',
@@ -367,8 +349,8 @@ public Func<bool> PlayerHandOverNumber(int num)
   },
 
   {
-    slug: '5secondrule', tools: ['Unity', 'C#'],
-    showcase: 'games', role: 'Team lead & producer', stack: 'Unity · C#', result: 'Ludum Dare 58', skills: ['Gameplay programming', 'Production', 'Game jams'],
+    slug: '5secondrule', tools: ['Unity', 'C#', 'Git'],
+    showcase: 'games', role: 'Team lead & producer', stack: 'Unity · C#', result: 'Ludum Dare 58', skills: ['Gameplay programming', 'Game production'],
     title: '5 Second Rule',
     description: 'Made in a weekend by first-time developers',
     imageUrl: '/images/5secondrule.png',
@@ -382,8 +364,8 @@ public Func<bool> PlayerHandOverNumber(int num)
     tags: ['Unity', 'C#', 'Ludum Dare', 'Survival'],
   },
     {
-    slug: "protecttheslime", tools: ['Unity', 'C#'],
-    showcase: 'games', role: 'Solo developer', stack: 'Unity · C#', result: 'Brackeys Game Jam 2025.1', skills: ['Game design', 'Gameplay programming', 'Game jams'],
+    slug: "protecttheslime", tools: ['Unity', 'C#', 'Git'],
+    showcase: 'games', role: 'Solo developer', stack: 'Unity · C#', result: 'Brackeys Game Jam 2025.1', skills: ['Game & level design', 'Gameplay programming'],
     title: "Protect the Slime",
     description: 'Physics-based Puzzles',
     imageUrl: '/images/protecttheslime.png',
@@ -397,8 +379,8 @@ public Func<bool> PlayerHandOverNumber(int num)
     tags: ['Unity', 'C#', 'Physics', 'Puzzle'],
   },
   {
-    slug: 'countdowncourier', tools: ['Unity', 'C#'],
-    showcase: 'games', role: 'Programmer, designer & sound effects', stack: 'Unity · C#', result: 'GMTK Game Jam 2026', skills: ['Game design', 'Gameplay programming', 'Audio', 'Game jams'],
+    slug: 'countdowncourier', tools: ['Unity', 'C#', 'Git'],
+    showcase: 'games', role: 'Programmer, designer & sound effects', stack: 'Unity · C#', result: 'GMTK Game Jam 2026', skills: ['Game & level design', 'Gameplay programming', 'Audio'],
     title: 'Countdown Courier',
     description: 'Deliver pizza to a vampire, fast',
     imageUrl: '/images/countdowncourier.png',
@@ -411,8 +393,8 @@ public Func<bool> PlayerHandOverNumber(int num)
     tags: ['Unity', 'C#', 'Game Jam', 'Action'],
   },
   {
-    slug: 'escapevelocity', tools: ['Unity', 'C#'],
-    showcase: 'games', role: 'Programmer & designer', stack: 'Unity · C#', result: 'UCLA Fiat Ludum 2026', skills: ['Game design', 'Gameplay programming', 'Game jams'],
+    slug: 'escapevelocity', tools: ['Unity', 'C#', 'Git'],
+    showcase: 'games', role: 'Programmer & designer', stack: 'Unity · C#', result: 'UCLA Fiat Ludum 2026', skills: ['Game & level design', 'Gameplay programming'],
     title: 'Escape Velocity',
     description: 'Survive the event horizon',
     imageUrl: '/images/escapevelocity.png',
@@ -425,8 +407,8 @@ public Func<bool> PlayerHandOverNumber(int num)
     tags: ['Unity', 'C#', 'Game Jam', 'Survival'],
   },
   {
-    slug: 'techtonic', tools: ['Unity'],
-    showcase: 'games', role: 'Sound effects', stack: 'Unity', result: 'Ludum Dare 60', skills: ['Audio', 'Game jams'],
+    slug: 'techtonic', tools: ['Git'],
+    showcase: 'games', role: 'Sound effects', stack: 'Audio', result: 'Ludum Dare 60', skills: ['Audio'],
     title: 'TechTonic',
     description: 'Retro arcade fighting game',
     imageUrl: '/images/techtonic.png',
@@ -440,7 +422,7 @@ public Func<bool> PlayerHandOverNumber(int num)
   },
       {
     slug: "monkeybusiness",
-    showcase: 'systems', featured: 4, role: 'Game design, writing, 3D modeling', stack: 'Tabletop', result: 'Board game jam 2025', skills: ['Game design', '3D modeling', 'Game jams'],
+    showcase: 'systems', featured: 4, role: 'Game design & writing', stack: 'Tabletop', result: 'Board game jam 2025', skills: ['Game & level design'],
     title: "Monkey Business",
     description: 'Market Manipulation Board Game',
     imageUrl: '/images/monkeybusiness.png',
@@ -449,10 +431,10 @@ public Func<bool> PlayerHandOverNumber(int num)
     size: 'normal',
     hoverStyle: 'full',
     category: 'game',
-    tags: ['Board Game', 'Game Design', '3D Modeling'],
+    tags: ['Board Game', 'Game Design'],
     caseStudy: {
       facts: [
-        { label: 'Role', value: 'Game design, writing, 3D modeling' },
+        { label: 'Role', value: 'Game design & writing' },
         { label: 'Team', value: '5 people' },
         { label: 'Event', value: 'Board game jam, 2025' },
         { label: 'Players', value: 'Up to 6' },
@@ -474,7 +456,6 @@ public Func<bool> PlayerHandOverNumber(int num)
             'Designed most of the core rules, including the market manipulation theme, keeping every player\'s actions hidden, and putting events and actions into decks of cards.',
             'Organized the iterative playtests, and through them set the final numbers for every event card, every market manipulation card and the starting bananas.',
             'Helped design several of the event cards.',
-            'Made all the 3D-printable pieces: banana crates, silver and yellow bananas, the rock, shell and stick tokens, and the round marker.',
             'Helped write the rulebook.',
           ],
         },
@@ -538,24 +519,12 @@ public Func<bool> PlayerHandOverNumber(int num)
           { label: "Event card back", href: '/downloads/monkeybusiness/event-cards/card-back-events.png', size: 318590 },
           ],
         },
-        {
-          heading: '3D-printable pieces (STL)',
-          files: [
-          { label: "Banana crate (15 mm, ×16)", href: '/downloads/monkeybusiness/3d-models/banana-crate-15mm-16x.stl', size: 1128184 },
-          { label: "Rock stock token (10 mm, ×24)", href: '/downloads/monkeybusiness/3d-models/rock-10mm-x24.stl', size: 89484 },
-          { label: "Round marker (8 mm, ×1)", href: '/downloads/monkeybusiness/3d-models/round-marker-8mm-x1.stl', size: 115284 },
-          { label: "Shell stock token (11 mm, ×24)", href: '/downloads/monkeybusiness/3d-models/seashell-11mm-x24.stl', size: 14484 },
-          { label: "Silver banana (15 mm, ×20)", href: '/downloads/monkeybusiness/3d-models/silver-bananas-15mm-20x.stl', size: 400084 },
-          { label: "Stick stock token (12 mm, ×24)", href: '/downloads/monkeybusiness/3d-models/stick-12mm-x24.stl', size: 14484 },
-          { label: "Yellow banana (10 mm, ×20)", href: '/downloads/monkeybusiness/3d-models/yellow-bananas-10mm-20x.stl', size: 400084 },
-          ],
-        },
       ],
     },
   },
   {
-    slug: 'pokedrafter', tools: ['Next.js', 'React'],
-    showcase: 'software', role: 'Solo developer', stack: 'Next.js · React', result: 'Hobby project', skills: ['Web development'],
+    slug: 'pokedrafter', tools: ['Next.js', 'React', 'JavaScript', 'Firebase', 'Node.js', 'REST APIs', 'Figma', 'Git'],
+    showcase: 'software', role: 'Solo developer', stack: 'Next.js · React · Firebase', result: 'Hobby project', skills: ['Web development'],
     title: 'Pokedrafter',
     description: 'Fantasy sports for Pokemon TCG tournaments',
     imageUrl: '/images/pokedrafter.png',
@@ -569,8 +538,8 @@ public Func<bool> PlayerHandOverNumber(int num)
     tags: ['Next.js', 'React'],
   },
   {
-    slug: '', tools: ['Next.js', 'React', 'TypeScript'],
-    showcase: 'software', role: 'Solo developer', stack: 'Next.js · React · TypeScript', result: 'Hobby project', skills: ['Web development'],
+    slug: '', tools: ['Next.js', 'React', 'JavaScript'],
+    showcase: 'software', role: 'Solo developer', stack: 'Next.js · React · JavaScript', result: 'Hobby project', skills: ['Web development'],
     title: 'Limitlessdle',
     description: 'Guessing game for Pokemon TCG Cards',
     imageUrl: '/images/limitlessdle.png',
@@ -579,7 +548,7 @@ public Func<bool> PlayerHandOverNumber(int num)
     size: 'wide',
     hoverStyle: 'full',
     category: 'web',
-    tags: ['Next.js', 'React', 'TypeScript'],
+    tags: ['Next.js', 'React', 'JavaScript'],
   },
 
 ];

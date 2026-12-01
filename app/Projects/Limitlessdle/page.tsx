@@ -41,7 +41,7 @@ export default function Limitlessdle() {
     }
 
     return (
-        <div className="bg-background min-h-screen text-foreground">
+        <div className="min-h-screen text-foreground">
             {/* Hero */}
             <div className="relative w-full aspect-video max-h-[50vh] overflow-hidden">
                 <img
