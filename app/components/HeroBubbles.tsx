@@ -78,8 +78,11 @@ export function FloatingBubbles({ avoid, interactive = true }: { avoid: RefObjec
     let t = 0;
     const step = (draw: boolean) => {
       t++;
-      const s = scale();
       const ex = rect();
+      // Shrink the bubbles when the columns beside the text get narrow, so the biggest
+      // one (70px radius at full size, plus its outline) still fits beside the text
+      const side = ex ? Math.min(ex.l, w - ex.r) : w;
+      const s = Math.max(0.3, Math.min(scale(), (side - 24) / 150));
       bodies.forEach((b, i) => {
         b.r += (floaters[i].base * s - b.r) * 0.05;
         const before = Math.hypot(b.vx, b.vy);
@@ -135,28 +138,25 @@ export function FloatingBubbles({ avoid, interactive = true }: { avoid: RefObjec
         if (b.x > w - m) { b.x = w - m; b.vx = -Math.abs(b.vx); }
         if (b.y < m) { b.y = m; b.vy = Math.abs(b.vy); }
         if (b.y > h - m) { b.y = h - m; b.vy = -Math.abs(b.vy); }
-        // Last word goes to the text box: never let a bubble sit over the text, even if
-        // that means poking past the edge of the section
+        // Last word goes to the text box: a bubble touching it hops to the nearest spot
+        // beside, above or below it that is still fully inside the section, so bubbles
+        // never cover the text and never get pushed past the section's edges
         if (ex) {
-          const inside = b.x > ex.l && b.x < ex.r && b.y > ex.t && b.y < ex.btm;
-          if (inside) {
-            const opts = [[b.x - ex.l, -1, 0], [ex.r - b.x, 1, 0], [b.y - ex.t, 0, -1], [ex.btm - b.y, 0, 1]] as const;
-            const [depth, dx, dy] = opts.reduce((m, o) => (o[0] < m[0] ? o : m));
-            b.x += dx * (depth + b.r); b.y += dy * (depth + b.r);
-          } else {
-            const cx = Math.max(ex.l, Math.min(b.x, ex.r));
-            const cy = Math.max(ex.t, Math.min(b.y, ex.btm));
-            const dx = b.x - cx, dy = b.y - cy;
-            const d = Math.hypot(dx, dy) || 0.01;
-            if (d < b.r) {
-              const nx = dx / d, ny = dy / d;
-              b.x = cx + nx * b.r; b.y = cy + ny * b.r;
-              // Kill the speed heading into the box, and slide sideways along it instead
-              const into = b.vx * nx + b.vy * ny;
-              if (into < 0) { b.vx -= into * nx; b.vy -= into * ny; }
-              // Squeezed above or below the box: drift out toward the nearer side where there's room
-              if (Math.abs(ny) > 0.7) b.vx += Math.sign(b.x - (ex.l + ex.r) / 2 || 1) * 0.08;
-            }
+          const L = ex.l - b.r, R = ex.r + b.r, T = ex.t - b.r, B = ex.btm + b.r;
+          if (b.x > L && b.x < R && b.y > T && b.y < B) {
+            const spots = [
+              { x: L, y: b.y, ok: L >= m },
+              { x: R, y: b.y, ok: R <= w - m },
+              { x: b.x, y: T, ok: T >= m },
+              { x: b.x, y: B, ok: B <= h - m },
+            ];
+            const valid = spots.filter(p => p.ok);
+            const pick = (valid.length ? valid : spots).reduce((best, p) =>
+              Math.hypot(p.x - b.x, p.y - b.y) < Math.hypot(best.x - b.x, best.y - b.y) ? p : best);
+            if (pick.x !== b.x) b.vx = 0;
+            if (pick.y !== b.y) b.vy = 0;
+            b.x = Math.max(m, Math.min(w - m, pick.x));
+            b.y = Math.max(m, Math.min(h - m, pick.y));
           }
         }
         if (!draw) return;
